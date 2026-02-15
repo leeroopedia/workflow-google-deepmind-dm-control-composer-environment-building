@@ -1,0 +1,45 @@
+# Default configuration for the Composer Environment Building workflow.
+#
+# Override values via CLI flags (see scripts/build_environment.py --help)
+# or by creating a copy of this file and modifying it.
+
+# --- Environment ---
+time_limit: 10.0          # Episode time limit in seconds
+seed: null                # Random seed (null = non-deterministic)
+
+# --- Task ---
+spawn_range: 1.0          # Half-extent of the target spawn region (metres)
+success_threshold: 0.05   # Ball-to-target distance for success (metres)
+
+# --- Timesteps ---
+control_timestep: 0.02    # Agent control interval (seconds)
+physics_timestep: 0.002   # MuJoCo simulation timestep (seconds)
+
+# --- Entities ---
+ball:
+  radius: 0.05
+  mass: 0.1
+  rgba: [0.2, 0.4, 0.9, 1.0]
+
+target:
+  radius: 0.1
+  rgba: [0.0, 1.0, 0.0, 0.5]
+
+# --- Arena ---
+arena:
+  ground_size: [4.0, 4.0]
+  ground_rgba: [0.4, 0.5, 0.6, 1.0]
+
+# --- Domain Randomization ---
+randomize: false
+randomization:
+  ball_color:
+    low: 0.0
+    high: 1.0
+  ground_color:
+    low: 0.2
+    high: 0.8
+
+# --- Episode Runner ---
+num_episodes: 3
+max_steps_per_episode: 500
